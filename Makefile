@@ -268,6 +268,8 @@ else
   BINCHECK_LD_PATH += $(call sysroot_libdir,libc.so.6)
   BINCHECK_LD_PATH += $(call sysroot_libdir,libcrypt.so)
 endif
+BINCHECK_LD_PATH += $(shell env LC_ALL=C $(CC) $(and $(EMULATE_READER),$(USE_M32),-m32) -print-search-dirs | sed -n '/^libraries: =/{s///;s/:/ /gp}')
+
 
 define run_bincheck
 $(KOR_BASE)/utils/bincheck.py $(if $(GLIBC_VERSION_MAX),--glibc-version-max $(GLIBC_VERSION_MAX) )'$(subst $(empty) $(empty),:,$(strip $1))' $2
